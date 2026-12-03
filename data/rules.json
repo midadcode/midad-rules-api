@@ -1,0 +1,122 @@
+[
+  {
+    "id": "MD-001",
+    "severity": "High",
+    "title": "APP_DEBUG is enabled in a production configuration",
+    "title_ar": "تفعيل APP_DEBUG في إعدادات الإنتاج",
+    "summary": "`midad-doctor` flags `APP_DEBUG=true` in production env files (`.env.production`, `.env.prod`, `.env.live`) and in the `environment` of Docker Compose services.",
+    "summary_ar": "تنبّه الأداة `midad-doctor` عندما تجد `APP_DEBUG=true` في ملفات البيئة الخاصة بالإنتاج (`.env.production` و`.env.prod` و`.env.live`) أو في `environment` لخدمات Docker Compose.",
+    "links": {
+      "en": "https://github.com/midadcode/laravel-handbook/blob/main/rules/en/MD-001.md",
+      "ar": "https://github.com/midadcode/laravel-handbook/blob/main/rules/ar/MD-001.md"
+    }
+  },
+  {
+    "id": "MD-002",
+    "severity": "High",
+    "title": ".env is committed or not ignored by git",
+    "title_ar": "ملف .env مُضاف إلى git أو غير مُتجاهَل",
+    "summary": "`midad-doctor` checks that `.env` is not tracked by git. If the project has no `.git` directory yet, it checks that `.gitignore` lists `.env`.",
+    "summary_ar": "تتحقق الأداة من أن ملف `.env` غير متتبَّع في git. وإذا لم يوجد مجلد `.git` بعد، تتحقق من أن `.gitignore` يتضمن `.env`.",
+    "links": {
+      "en": "https://github.com/midadcode/laravel-handbook/blob/main/rules/en/MD-002.md",
+      "ar": "https://github.com/midadcode/laravel-handbook/blob/main/rules/ar/MD-002.md"
+    }
+  },
+  {
+    "id": "MD-003",
+    "severity": "Medium",
+    "title": "APP_KEY is committed to the repository",
+    "title_ar": "مفتاح APP_KEY مُضاف إلى المستودع",
+    "summary": "`midad-doctor` flags a non-empty `APP_KEY` in `.env.example`, in production env files and as a literal value in Docker Compose `environment`. A value that is a variable reference such as `${APP_KEY}` is fine.",
+    "summary_ar": "تنبّه الأداة عند وجود قيمة غير فارغة لـ `APP_KEY` في `.env.example` أو في ملفات بيئة الإنتاج أو كقيمة مكتوبة مباشرة في `environment` داخل Docker Compose. أما الإشارة إلى متغيّر مثل `${APP_KEY}` فلا بأس بها.",
+    "links": {
+      "en": "https://github.com/midadcode/laravel-handbook/blob/main/rules/en/MD-003.md",
+      "ar": "https://github.com/midadcode/laravel-handbook/blob/main/rules/ar/MD-003.md"
+    }
+  },
+  {
+    "id": "MD-004",
+    "severity": "High",
+    "title": "phpMyAdmin is published on all network interfaces",
+    "title_ar": "نشر phpMyAdmin على كل واجهات الشبكة",
+    "summary": "`midad-doctor` reads Docker Compose files. A service whose image is `phpmyadmin` (any tag or namespace) is flagged when it publishes a port on every interface, such as `\"8080:80\"`. `\"127.0.0.1:8080:80\"` and a port with no host side are fine.",
+    "summary_ar": "تقرأ الأداة ملفات Docker Compose. وتُبلّغ عن أي خدمة صورتها `phpmyadmin` (بأي وسم أو مساحة اسم) إذا نشرت منفذاً على كل الواجهات مثل `\"8080:80\"`. أما `\"127.0.0.1:8080:80\"` أو منفذ بلا جهة مضيف فلا بأس به.",
+    "links": {
+      "en": "https://github.com/midadcode/laravel-handbook/blob/main/rules/en/MD-004.md",
+      "ar": "https://github.com/midadcode/laravel-handbook/blob/main/rules/ar/MD-004.md"
+    }
+  },
+  {
+    "id": "MD-005",
+    "severity": "High",
+    "title": "Redis is published on all interfaces or has no password",
+    "title_ar": "نشر Redis على كل الواجهات أو بلا كلمة مرور",
+    "summary": "`midad-doctor` flags a Compose service whose image is `redis` (including `bitnami/redis` and `redis-stack`) when it publishes a port on every interface. It also flags `REDIS_PASSWORD` that is empty or `null` in a production env file.",
+    "summary_ar": "تُبلّغ الأداة عن أي خدمة Compose صورتها `redis` (بما في ذلك `bitnami/redis` و`redis-stack`) إذا نشرت منفذاً على كل الواجهات. كما تُبلّغ عن `REDIS_PASSWORD` الفارغ أو `null` في ملف بيئة الإنتاج.",
+    "links": {
+      "en": "https://github.com/midadcode/laravel-handbook/blob/main/rules/en/MD-005.md",
+      "ar": "https://github.com/midadcode/laravel-handbook/blob/main/rules/ar/MD-005.md"
+    }
+  },
+  {
+    "id": "MD-006",
+    "severity": "Medium",
+    "title": "The database root and application passwords are the same or empty",
+    "title_ar": "كلمة مرور root وكلمة مرور التطبيق متطابقتان أو فارغة",
+    "summary": "`midad-doctor` flags a Compose MySQL service with `MYSQL_ALLOW_EMPTY_PASSWORD` enabled, an empty `MYSQL_ROOT_PASSWORD`, or the same literal value for `MYSQL_ROOT_PASSWORD` and `MYSQL_PASSWORD`. In env files it flags `DB_ROOT_PASSWORD` or `MYSQL_ROOT_PASSWORD` equal to `DB_PASSWORD`. Variable references such as `${DB_PASSWORD}` are ignored.",
+    "summary_ar": "تُبلّغ الأداة عن خدمة MySQL في Compose إذا كان `MYSQL_ALLOW_EMPTY_PASSWORD` مفعّلاً، أو كان `MYSQL_ROOT_PASSWORD` فارغاً، أو كانت القيمة نفسها مكتوبة مباشرة في `MYSQL_ROOT_PASSWORD` و`MYSQL_PASSWORD`. وفي ملفات البيئة تُبلّغ عندما يساوي `DB_ROOT_PASSWORD` أو `MYSQL_ROOT_PASSWORD` قيمة `DB_PASSWORD`. أما الإشارات إلى متغيّرات مثل `${DB_PASSWORD}` فتُتجاهل.",
+    "links": {
+      "en": "https://github.com/midadcode/laravel-handbook/blob/main/rules/en/MD-006.md",
+      "ar": "https://github.com/midadcode/laravel-handbook/blob/main/rules/ar/MD-006.md"
+    }
+  },
+  {
+    "id": "MD-007",
+    "severity": "Medium (High with credentials)",
+    "title": "CORS allows every origin",
+    "title_ar": "CORS يسمح بكل الأصول",
+    "summary": "`midad-doctor` reads `config/cors.php`. It flags `*` inside `allowed_origins`. The finding is High when `supports_credentials` is also `true`.",
+    "summary_ar": "تقرأ الأداة الملف `config/cors.php` وتُبلّغ عند وجود `*` داخل `allowed_origins`. وتكون الخطورة مرتفعة إذا كانت `supports_credentials` مضبوطة على `true` أيضاً.",
+    "links": {
+      "en": "https://github.com/midadcode/laravel-handbook/blob/main/rules/en/MD-007.md",
+      "ar": "https://github.com/midadcode/laravel-handbook/blob/main/rules/ar/MD-007.md"
+    }
+  },
+  {
+    "id": "MD-008",
+    "severity": "High",
+    "title": "CSRF protection is switched off for every route",
+    "title_ar": "إيقاف حماية CSRF لكل المسارات",
+    "summary": "`midad-doctor` reads `app/Http/Middleware/VerifyCsrfToken.php` (the `$except` list) and `bootstrap/app.php` (`validateCsrfTokens(except: [...])`). It flags an entry that is exactly `*`.",
+    "summary_ar": "تقرأ الأداة الملف `app/Http/Middleware/VerifyCsrfToken.php` (قائمة `$except`) والملف `bootstrap/app.php` (الدالة `validateCsrfTokens(except: [...])`) وتُبلّغ عند وجود عنصر يساوي `*` تماماً.",
+    "links": {
+      "en": "https://github.com/midadcode/laravel-handbook/blob/main/rules/en/MD-008.md",
+      "ar": "https://github.com/midadcode/laravel-handbook/blob/main/rules/ar/MD-008.md"
+    }
+  },
+  {
+    "id": "MD-009",
+    "severity": "Medium",
+    "title": "A required package is pinned to a development branch",
+    "title_ar": "حزمة مطلوبة مثبّتة على فرع تطوير",
+    "summary": "`midad-doctor` reads `composer.json`. In `require` (not `require-dev`) it flags versions that start with `dev-`, end with `-dev` or contain `@dev`. It also reports `minimum-stability` set to `dev` at low severity.",
+    "summary_ar": "تقرأ الأداة الملف `composer.json`. وفي `require` (وليس `require-dev`) تُبلّغ عن الإصدارات التي تبدأ بـ `dev-` أو تنتهي بـ `-dev` أو تحتوي `@dev`. كما تُبلّغ بخطورة منخفضة إذا كان `minimum-stability` مضبوطاً على `dev`.",
+    "links": {
+      "en": "https://github.com/midadcode/laravel-handbook/blob/main/rules/en/MD-009.md",
+      "ar": "https://github.com/midadcode/laravel-handbook/blob/main/rules/ar/MD-009.md"
+    }
+  },
+  {
+    "id": "MD-010",
+    "severity": "Low",
+    "title": "No composer audit step found in CI",
+    "title_ar": "لا توجد خطوة composer audit في CI",
+    "summary": "If `composer.json` exists, `midad-doctor` looks in `.github/workflows`, `.gitlab-ci.yml`, `bitbucket-pipelines.yml` and `.circleci/config.yml` for the text `composer audit`. It reports when none contains it, or when there is no CI file at all.",
+    "summary_ar": "إذا وُجد `composer.json` تبحث الأداة في `.github/workflows` و`.gitlab-ci.yml` و`bitbucket-pipelines.yml` و`.circleci/config.yml` عن النص `composer audit`. وتُبلّغ إذا لم يحتوِه أي ملف، أو إذا لم يوجد أي ملف CI أصلاً.",
+    "links": {
+      "en": "https://github.com/midadcode/laravel-handbook/blob/main/rules/en/MD-010.md",
+      "ar": "https://github.com/midadcode/laravel-handbook/blob/main/rules/ar/MD-010.md"
+    }
+  }
+]
